@@ -1,14 +1,21 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Core Domain Types
+// ─────────────────────────────────────────────────────────────────────────────
+
 export type Role = 'student' | 'admin';
 export type AttendanceStatus = 'present' | 'late' | 'excused' | 'absent';
+
 export interface User {
   id: number;
   name: string;
+  email: string;
   password: string;
   role: Role;
   cohortId: number | null;
   avatarInitials: string;
   enrolledDate: string | null;
 }
+
 export interface Cohort {
   id: number;
   name: string;
@@ -17,6 +24,7 @@ export interface Cohort {
   instructor: string;
   description: string;
 }
+
 export interface AttendanceRecord {
   id: number;
   studentId: number;
@@ -26,6 +34,7 @@ export interface AttendanceRecord {
   checkInTime?: string; // ISO timestamp, present/late only
   note: string;
 }
+
 export interface MonthlySummary {
   month: string; // 'Feb 2026'
   total: number;
@@ -34,4 +43,73 @@ export interface MonthlySummary {
   excused: number;
   absent: number;
   percentage: number; // (present + late) / total * 100
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Component Props
+// ─────────────────────────────────────────────────────────────────────────────
+
+import type { LucideIcon } from 'lucide-react';
+
+export interface NavItem {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+}
+
+export interface SidebarProps {
+  role: 'student' | 'admin';
+}
+
+export interface DashboardHeaderProps {
+  userName: string;
+}
+
+export interface StatusBadgeProps {
+  status: AttendanceStatus | null;
+  size?: 'sm' | 'md';
+}
+
+export interface AttendanceRow {
+  student: User;
+  record: AttendanceRecord | null;
+}
+
+export interface AttendanceTableProps {
+  rows: AttendanceRow[];
+  loading?: boolean;
+}
+
+export interface CheckInButtonProps {
+  studentId: number;
+  cohortId: number;
+  todayRecord: AttendanceRecord | null;
+  onSuccess?: (record: AttendanceRecord) => void;
+}
+
+export interface MonthlySummaryChartProps {
+  data: MonthlySummary[];
+}
+
+export interface StudentFormProps {
+  cohorts: Cohort[];
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Form Values
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface CohortFormValues {
+  name: string;
+  instructor: string;
+  startDate: string;
+  endDate: string;
+  description: string;
+}
+
+export interface StudentFormValues {
+  name: string;
+  email: string;
+  password: string;
+  cohortId: string;
 }

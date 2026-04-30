@@ -17,9 +17,9 @@
     "prepare": "husky",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-     "cy:run:ci":    "start-server-and-test dev:all http://localhost:3000 cy:run",
-  "pw:test:ci":   "start-server-and-test dev:all http://localhost:3000 pw:test",
-  "test:push":    "jest --coverage && npm run cy:run:ci && npm run pw:test:ci"
+    "cy:run:ci":    "start-server-and-test dev:all http://localhost:3000 cy:run",
+    "pw:test:ci":   "start-server-and-test dev:all http://localhost:3000 pw:test",
+    "test:push":    "jest --coverage && npm run cy:run:ci && npm run pw:test:ci"
   },
   "lint-staged": {
     "*.{ts,tsx}": [

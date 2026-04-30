@@ -8,6 +8,7 @@ const config: Config = {
   // Coverage — scope defined by exclusions, not inclusions.
   // Every file in lib/ is included automatically.
   // New files added to lib/utils/ or lib/ are covered without config changes.
+  testPathIgnorePatterns: ['/node_modules/', '/playwright/'],
   collectCoverageFrom: [
     'src/lib/**/*.ts', // everything in src/lib/ — current and future files
     '!src/lib/api/**', // excluded — axios calls, E2E covers these

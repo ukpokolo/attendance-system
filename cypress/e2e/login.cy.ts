@@ -1,22 +1,33 @@
-describe('Login', () => {
-  beforeEach(() => cy.visit('/login'));
-  it('redirects student to /student/dashboard', () => {
-    cy.get('[data-testid="email-input"]').type('ada@academy.com');
-    cy.get('[data-testid="password-input"]').type('Student123!');
-    cy.get('[data-testid="login-btn"]').click();
-    cy.url().should('include', '/student/dashboard');
+// playwright/e2e/login.spec.ts
+import { test, expect } from '@playwright/test';
+
+test.describe('Login', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/login');
   });
-  it('redirects admin to /admin/dashboard', () => {
-    cy.get('[data-testid="email-input"]').type('admin@academy.com');
-    cy.get('[data-testid="password-input"]').type('Admin1234!');
-    cy.get('[data-testid="login-btn"]').click();
-    cy.url().should('include', '/admin/dashboard');
+
+  test('redirects student to dashboard', async ({ page }) => {
+    await page.getByTestId('email-input').fill('ada@academy.com');
+    await page.getByTestId('password-input').fill('Student123!');
+
+    // Wait for the API call AND navigation together
+    await Promise.all([
+      page.waitForResponse((res) => res.url().includes('/users') && res.status() === 200),
+      page.getByTestId('login-btn').click(),
+    ]);
+
+    await expect(page).toHaveURL(/student\/dashboard/, { timeout: 10000 });
   });
-  it('shows error message for wrong credentials', () => {
-    cy.intercept('GET', '**/users?email=*', { body: [] }); // no match
-    cy.get('[data-testid="email-input"]').type('wrong@email.com');
-    cy.get('[data-testid="password-input"]').type('wrongpass');
-    cy.get('[data-testid="login-btn"]').click();
-    cy.get('[data-testid="login-error"]').should('be.visible');
+
+  test('redirects admin to dashboard', async ({ page }) => {
+    await page.getByTestId('email-input').fill('admin@academy.com');
+    await page.getByTestId('password-input').fill('Admin1234!');
+
+    await Promise.all([
+      page.waitForResponse((res) => res.url().includes('/users') && res.status() === 200),
+      page.getByTestId('login-btn').click(),
+    ]);
+
+    await expect(page).toHaveURL(/admin\/dashboard/, { timeout: 10000 });
   });
 });

@@ -1,22 +1,28 @@
 import { defineConfig, devices } from '@playwright/test';
+
 export default defineConfig({
   testDir: './playwright',
   fullyParallel: true,
   reporter: 'html',
   use: {
     baseURL: 'http://localhost:3000',
-    trace: 'on-first-retry', // record trace on test failure for debugging
+    trace: 'on-first-retry',
   },
-  // Run against all three browser engines
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
     { name: 'webkit', use: { ...devices['Desktop Safari'] } },
   ],
-  // Start both servers automatically before tests run
-  webServer: {
-    command: 'npm run dev:all',
-    url: 'http://localhost:3000',
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [
+    {
+      command: 'npm run api', // json-server only
+      url: 'http://localhost:3001', // wait until THIS is ready
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: 'npm run dev', // next.js only
+      url: 'http://localhost:3000', // wait until THIS is ready
+      reuseExistingServer: !process.env.CI,
+    },
+  ],
 });

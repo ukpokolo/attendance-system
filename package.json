@@ -16,7 +16,10 @@
     "pw:test": "playwright test",
     "prepare": "husky",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+     "cy:run:ci":    "start-server-and-test dev:all http://localhost:3000 cy:run",
+  "pw:test:ci":   "start-server-and-test dev:all http://localhost:3000 pw:test",
+  "test:push":    "jest --coverage && npm run cy:run:ci && npm run pw:test:ci"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
@@ -62,6 +65,7 @@
     "lint-staged": "^16.4.0",
     "msw": "^2.13.6",
     "prettier": "^3.8.3",
+    "start-server-and-test": "^3.0.2",
     "tailwindcss": "^4",
     "ts-jest": "^29.4.9",
     "typescript": "^5",

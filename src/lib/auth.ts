@@ -3,17 +3,26 @@ import type { User } from '@/types';
 
 const AUTH_KEY = 'academy_user';
 
-const subscribe = (callback: () => void) => {
+let cachedUser: User | null = null;
+let cachedRaw: string | null = null;
+
+function getSnapshot(): User | null {
+  if (typeof window === 'undefined') return null;
+  const raw = localStorage.getItem(AUTH_KEY);
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    cachedUser = raw ? (JSON.parse(raw) as User) : null;
+  }
+  return cachedUser;
+}
+
+function subscribe(callback: () => void) {
   window.addEventListener('storage', callback);
   return () => window.removeEventListener('storage', callback);
-};
+}
 
 export function useUser(): User | null {
-  return useSyncExternalStore(
-    subscribe,
-    () => getUser(),
-    () => null,
-  );
+  return useSyncExternalStore(subscribe, getSnapshot, () => null);
 }
 export const getUser = (): User | null => {
   if (typeof window === 'undefined') return null;

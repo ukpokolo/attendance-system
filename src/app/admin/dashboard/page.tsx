@@ -6,6 +6,7 @@ import { useUser } from '@/lib/auth';
 import { AttendanceTable } from '@/components/AttendanceTable';
 import { DashboardHeader } from '@/components/DashboardHeader';
 import type { AttendanceRecord, AttendanceRow, Cohort } from '@/types';
+import { User } from '@/types';
 import { Users, UserCheck, UserX, Percent, Layers, type LucideIcon } from 'lucide-react';
 
 export default function AdminDashboard() {
